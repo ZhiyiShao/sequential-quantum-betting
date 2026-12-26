@@ -14,7 +14,7 @@ The simulations check rates and constants of explicit strategies. They do not te
 | `experiments/configs/full.yml` | configuration of the recorded run |
 | `experiments/results/20261226T003122Z_betting_regret_full/` | recorded run: configuration, metadata, results |
 | `figures/` | figures and LaTeX macros used in the paper, generated from the recorded run |
-| `checks/` | independent numerical checks of Propositions 2 and 4 and of the identity behind Corollary 11 |
+| `checks/` | independent numerical checks of Propositions 2 and 4 and of the identity behind Corollary 11; exact value of one simulated quantity |
 | `PRESPECIFIED.md` | criteria fixed before the run, their outcome (**not met**, 14 of 16) and their limits |
 
 ## Use
@@ -30,6 +30,11 @@ python tools/run_experiment.py experiments/configs/full.yml   # a new full run, 
 ```
 
 `figures` needs an existing output directory. On Windows PowerShell set `$env:PYTHONPATH = "src"` first.
+
+## Conventions
+- `core.lemma5_sides` evaluates both sides of Lemma 7 of the paper (its number in an earlier draft was 5); "Lemma 2" in the tests is Lemma 13. The function treats eigenvalues of the optimal bet that agree to a relative tolerance as one block.
+- Exploration times are computed as ceil((k/c)^2 - 1e-9). The offset only guards against rounding when (k/c)^2 is an integer.
+- `runs.judge` reports `numerical_criteria_met` (the decision rule applied to the data) separately from `supports_theory`, which is true only if the caller also confirms that the acceptance tests passed. The recorded file was written by an earlier version and contains `supports_theory` and `rows` only.
 
 ## Data format
 `result.json` contains `cells` (for each parameter set: horizons `n`, mean regret `mean`, standard error `sem`, 5th and 95th percentiles `q05`, `q95`, predicted leading coefficient `predicted`), `alarms` (false rejections) and `verdict`. Individual trajectories were not stored; they can be regenerated from the seeds.

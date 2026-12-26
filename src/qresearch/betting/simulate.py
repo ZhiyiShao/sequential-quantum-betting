@@ -148,7 +148,7 @@ def _halfspace(ns, n_traj, r):
     rho, E0 = (np.eye(2) + r[0] * X + r[1] * Y + z * Z) / 2, np.eye(2) + z * Z
     G = dlog(E0, rho)
     if not (z > 0 and np.linalg.eigvalsh(G)[0] > 0 and abs(np.trace(G).real - 1) < 1e-10 and abs(np.trace(G @ Z).real) < 1e-10):
-        raise ValueError("transverse part too large: the optimal bet moves")
+        raise ValueError("invalid state, or the numerical optimality certificate failed")
     per_round = growth(rho, optimal_bet_simple(rho, G)) - growth(rho, E0)
     return np.tile(per_round * np.asarray(ns, float), (n_traj, 1))
 

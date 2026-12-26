@@ -102,7 +102,7 @@ def action_loss(rho: np.ndarray, sigma: np.ndarray, M, x) -> float:
 
 
 def lemma5_sides(rho, sigma, M, x, X, theta) -> tuple[float, float]:
-    """Both sides of Lemma 5 for rho' = rho + theta X (so Y = 0): (KL divergence, bound).
+    """Both sides of the information bound (Lemma 7 of the paper) for rho' = rho + theta X (so Y = 0): (KL divergence, bound).
 
     Spectral blocks are decided numerically: eigenvalues of the optimal bet within BLOCK_TOL (relative) count as equal and
     gaps up to RESOLVED_TOL are refused. For a true gap below BLOCK_TOL the constant is that of the merged blocks.
