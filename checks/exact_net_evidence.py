@@ -13,7 +13,7 @@ from qresearch.betting.simulate import PHI_T, nearest_reflection  # noqa: E402
 F, N_COPIES = 0.9, 1000
 
 
-def main():
+def expected_log_wealth() -> float:
     w, mean, total, count = (4 * F - 1) / 3, PHI_T.ravel() * (4 * F - 1) / 3, 0.0, 0
     for k in range(9, 32):                                       # explorations take place in rounds 1, 4, 9, ..., 961
         m = [k // 9 + (j < k % 9) for j in range(9)]
@@ -26,9 +26,9 @@ def main():
         success = sum(weight[a:a + 200000] @ ((1 + w * np.einsum("ij,kij->k", PHI_T, nearest_reflection(T[a:a + 200000]))) / 4)
                       for a in range(0, len(T), 200000))
         total += min(2 * k, N_COPIES - k * k) * (success * np.log(2 * F) + (1 - success) * np.log(2 * (1 - F)))
-    print(f"expected log-wealth {total:.4f} nats, {count} combinations")
-    assert abs(total - 3.4459) < 1e-3
+    assert count == 2917149
+    return float(total)
 
 
 if __name__ == "__main__":
-    main()
+    print(f"expected log-wealth {expected_log_wealth():.4f} nats")

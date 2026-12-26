@@ -1,7 +1,10 @@
-"""Write the LaTeX macros with all experimental numbers of the paper (figures/numbers.tex) from the recorded run; every experimental number in the paper is one of these macros."""
+"""Generate the LaTeX macros with all experimental numbers of the paper (numbers.tex) from the recorded run, the finite enumeration
+in checks/exact_net_evidence.py (about half a minute) and the analytic formulas."""
 import json, sys
 from pathlib import Path
 import numpy as np
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "checks"))
+from exact_net_evidence import expected_log_wealth  # noqa: E402
 RUN = Path("experiments/results/20261226T003122Z_betting_regret_full")
 r = json.loads((RUN / "result.json").read_text(encoding="utf-8")); meta = json.loads((RUN / "meta.json").read_text(encoding="utf-8")); assert meta["dirty"] is False
 cell = lambda run, tag, c=None: next(x for x in r["cells"] if (x["run"], x["tag"], x["c"]) == (run, tag, c))
@@ -22,6 +25,9 @@ b = cell("R3s", "F=0.9 unknown", "best"); g = np.log(2) + .9 * np.log(.9) + .1 *
 net = lambda x, n: n * g - x["mean"][x["n"].index(n)]
 out.update(NetIdeal=f"{1000*g:.1f}", NetKnown=f"{net(k, 1000):.1f}", NetBest=f"{net(b, 1000):.1f}", NetOne=f"{net(u, 1000):.1f}", NetErr=f"{np.ceil(10 * max(x['sem'][x['n'].index(1000)] for x in (k, b, u))) / 10:.1f}",
            NetBestPct=f"{100 * net(b, 10**5) / (1e5 * g):.0f}", NetOnePct=f"{100 * net(u, 10**5) / (1e5 * g):.0f}")
+km, um = cell("R3", "F=0.9 known"), cell("R3", "F=0.9 unknown", "1")                                  # same parameters, independent seeds, main grid
+for n, w in ((1000, "Thousand"), (100000, "HundredThousand")): out["DirRatio" + w + "Main"] = f"{um['mean'][um['n'].index(n)] / km['mean'][km['n'].index(n)]:.0f}"
+out.update(NetOneMain=f"{net(um, 1000):.1f}", NetErrMain=f"{um['sem'][um['n'].index(1000)]:.1f}", NetExact=f"{expected_log_wealth():.1f}")
 # analytic scales from the leading terms (Appendix H), no simulation data
 sd, lead = np.log(9) * .3, 2 * np.sqrt(g * 27 * np.log(9) / (4 * (4 * .9 - 1) / 3))                    # F = 0.9: std of log-wealth and leading regret, per sqrt(n)
 out.update(Fluct=f"{sd:.2f}", LeadBest=f"{lead:.1f}", LeadSd=f"{lead / sd:.1f}"); assert max(x["sem"][x["n"].index(1000)] for x in (k, b)) < 1

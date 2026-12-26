@@ -1,4 +1,4 @@
-"""Proof of Corollary 11, identity Tr Y (L_+ - L_-) = 2 theta |X|^2 + O(theta^2) with X = i[Gamma, L(rho)], Y = i[Gamma, rho], L = log E*.
+"""Proof of Corollary 12, identity Tr Y (L_+ - L_-) = 2 theta |X|^2 + O(theta^2) with X = i[Gamma, L(rho)], Y = i[Gamma, rho], L = log E*.
 Test case: d = 3, null = convex hull of the real pure states (invariant under SO(3)); E* is found numerically by a barrier method."""
 import numpy as np, time
 from scipy.optimize import minimize
