@@ -1,0 +1,19 @@
+name: betting_regret_full
+entry: qresearch.betting.runs:run
+seed: 38
+params:
+  seed: 38
+  n_traj: 2000
+  chunk: 250
+  log10_n_max: 8
+  log10_n_max_known: 5
+  per_decade: 4
+  bloch: [0.3, 0.6, 0.9]
+  explore: [0.5, 1, 2, best]
+  p_known: [0.65, 0.8, 0.95]
+  fidelity: [0.6, 0.75, 0.9]
+  explore_entangled: [1, best]
+  alphas: [0.05, 0.01]
+  alarm_rounds: 2000
+  alarm_traj: 20000
+  workers: 8

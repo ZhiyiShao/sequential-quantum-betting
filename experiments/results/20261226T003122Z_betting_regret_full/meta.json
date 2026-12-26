@@ -1,0 +1,13 @@
+{
+  "name": "betting_regret_full",
+  "entry": "qresearch.betting.runs:run",
+  "seed": 38,
+  "git_commit": "9efa22aa4a8ff5afb3a02434dd9556c757a39dd1",
+  "dirty": false,
+  "python": "3.11.9",
+  "numpy": "2.4.6",
+  "python_executable": "removed in the public copy (local path)",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "started_utc": "20261226T003122Z",
+  "wall_seconds": 520.422
+}
