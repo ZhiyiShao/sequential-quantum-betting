@@ -32,7 +32,7 @@ python tools/run_experiment.py experiments/configs/full.yml   # a new full run, 
 `figures` needs an existing output directory. On Windows PowerShell set `$env:PYTHONPATH = "src"` first.
 
 ## Conventions
-- `core.lemma5_sides` evaluates both sides of Lemma 7 of the paper (its number in an earlier draft was 5); "Lemma 2" in the tests is Lemma 14. The function treats eigenvalues of the optimal bet that agree to a relative tolerance as one block.
+- `core.lemma5_sides` evaluates both sides of Lemma 7 of the paper (its number in an earlier draft was 5); "Lemma 2" in the tests is Lemma 17. The function treats eigenvalues of the optimal bet that agree to a relative tolerance as one block.
 - Exploration times are computed as ceil((k/c)^2 - 1e-9). The offset only guards against rounding when (k/c)^2 is an integer.
 - `runs.judge` reports `numerical_criteria_met` (the decision rule applied to the data) separately from `supports_theory`, which is true only if the caller also confirms that the acceptance tests passed. The recorded file was written by an earlier version and contains `supports_theory` and `rows` only.
 

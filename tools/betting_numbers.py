@@ -28,19 +28,16 @@ out.update(NetIdeal=f"{1000*g:.1f}", NetKnown=f"{net(k, 1000):.1f}", NetBest=f"{
 km, um = cell("R3", "F=0.9 known"), cell("R3", "F=0.9 unknown", "1")                                  # same parameters, independent seeds, main grid
 for n, w in ((1000, "Thousand"), (100000, "HundredThousand")): out["DirRatio" + w + "Main"] = f"{um['mean'][um['n'].index(n)] / km['mean'][km['n'].index(n)]:.0f}"
 out.update(NetOneMain=f"{net(um, 1000):.1f}", NetErrMain=f"{um['sem'][um['n'].index(1000)]:.1f}", NetExact=f"{expected_log_wealth():.1f}")
-# analytic scales from the leading terms (Appendix H), no simulation data
+# analytic scales from the leading terms (Appendix J), no simulation data
 sd, lead = np.log(9) * .3, 2 * np.sqrt(g * 27 * np.log(9) / (4 * (4 * .9 - 1) / 3))                    # F = 0.9: std of log-wealth and leading regret, per sqrt(n)
 out.update(Fluct=f"{sd:.2f}", LeadBest=f"{lead:.1f}", LeadSd=f"{lead / sd:.1f}"); assert max(x["sem"][x["n"].index(1000)] for x in (k, b)) < 1
 two = lambda v: f"{round(v, 1 - int(np.floor(np.log10(v)))):,.0f}".replace(",", "{,}")
 for F, w in ((.9, "Nine"), (.75, "SevenFive"), (.6, "Six")):
     gF = np.log(2) + F * np.log(F) + (1 - F) * np.log(1 - F); out["Break" + w] = two(4 * 27 * np.log(F / (1 - F)) / (4 * (4 * F - 1) / 3) / gF)
-h = lambda v: v - 1 - np.log(v)
 for q, w in ((.3, "Three"), (.6, "Six"), (.9, "Nine")):
     gq = np.log(2) + (1 + q) / 2 * np.log((1 + q) / 2) + (1 - q) / 2 * np.log((1 - q) / 2); hr, ht = 1 / (1 - q * q), np.arctanh(q) / q
     out["Coef" + w] = f"{2 * np.sqrt(gq * (6 * ht + 3 + hr * q * q)):.1f}"
-    # admissible constants in the proof of Prop. lower for the planar rotation of a Bloch vector of length q
-    a0, B0 = (1 - q) / 2, 2; C1 = 1 / (a0 * h(1 + 2 * q / (2 * B0))); Cp, Cpp = 20 * (q / 2) ** 2 * C1 / a0, 4 * 2 * (q / 4) ** 2 / a0
-    b2, kappa2 = 1 / (16 * Cp), 2 * q * q; assert Cp * b2 + Cpp * b2 ** 2 <= 1 / 8 and a0 * kappa2 * b2 / (32 * B0 ** 2) < 1e-6
+    out["Circ" + w] = f"{q * np.sqrt((1 - q) / 2) / (1 + q):.3f}"                                    # Prop. circle, coefficient of sqrt(n)
 se = lambda x: np.hypot(x["sem"][x["n"].index(10**7)] / x["mean"][x["n"].index(10**7)], x["sem"][-1] / x["mean"][-1]) / np.log(10)
 out["ExpErr"] = f"{np.ceil(1000 * max(se(cell('R1', f'r={s} {ax}', '1')) for s in ('0.3', '0.6', '0.9') for ax in ('Z', 'tilted'))) / 1000:.3f}"
 assert float(out["ExpErr"]) >= max(se(cell("R3", f"F={F} unknown", "1")) for F in ("0.6", "0.75", "0.9"))

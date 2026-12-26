@@ -28,7 +28,7 @@ def _isotropic(F: float):
 
 
 def policy_constants(kind: str, r=None, F=None) -> tuple[float, float]:
-    """(g, K) with K = K_D for policy D and K = 2 K_E for policy E, such that the predicted leading regret is (g c + K / c) sqrt(n) for exploration strength c (Appendix H of the paper)."""
+    """(g, K) with K = K_D for policy D and K = 2 K_E for policy E, such that the predicted leading regret is (g c + K / c) sqrt(n) for exploration strength c (Appendix J of the paper)."""
     if kind == "direction":
         r = np.asarray(r, float); s = np.linalg.norm(r)
         h_rad, h_tan = 1 / (1 - s * s), np.arctanh(s) / s
@@ -47,7 +47,7 @@ def predicted_constant(kind: str, explore: float, r=None, F=None) -> float:
 
 def next_order(r) -> float:
     """A_D of policy D: regret = C sqrt(n) + 4 A_D c^(-3/2) n^(1/4) + O(log n). Derived separately from the
-    acceptance criteria (Appendix H of the paper) and checked by direct quadrature in tests/test_review.py."""
+    acceptance criteria (Appendix J of the paper) and checked by direct quadrature in tests/test_review.py."""
     r = np.asarray(r, float); s = np.linalg.norm(r); u = r / s
     h_rad, h_tan = 1 / (1 - s * s), np.arctanh(s) / s
     v = 3 * (1 - r ** 2); v_rad = float(v @ u ** 2); v_tan = float(v.sum()) - v_rad
