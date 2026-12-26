@@ -10,10 +10,10 @@ The simulations check rates and constants of explicit strategies. They do not te
 | `src/qresearch/betting/core.py` | optimal bets for a simple null, growth rates, loss of an action, both sides of the information bound |
 | `src/qresearch/betting/simulate.py` | strategies, exact block accounting of the regret, predicted constants |
 | `src/qresearch/betting/runs.py` | parameter grid, seeds, decision rule |
-| `src/qresearch/betting/figures.py` | figures 1-3 |
+| `src/qresearch/betting/figures.py` | all figures of the paper |
 | `experiments/configs/full.yml` | configuration of the recorded run |
 | `experiments/results/20261226T003122Z_betting_regret_full/` | recorded run: configuration, metadata, results |
-| `figures/` | figures and LaTeX macros used in the paper, generated from the recorded run |
+| `figures/` | figures and LaTeX macros used in the paper, generated from the recorded run and from closed formulas |
 | `checks/` | independent numerical checks of Propositions 2 and 4 and of the identity behind Corollary 12; exact value of one simulated quantity |
 | `PRESPECIFIED.md` | criteria fixed before the run, their outcome (**not met**, 14 of 16) and their limits |
 

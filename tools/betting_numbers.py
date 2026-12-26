@@ -34,10 +34,11 @@ out.update(Fluct=f"{sd:.2f}", LeadBest=f"{lead:.1f}", LeadSd=f"{lead / sd:.1f}")
 two = lambda v: f"{round(v, 1 - int(np.floor(np.log10(v)))):,.0f}".replace(",", "{,}")
 for F, w in ((.9, "Nine"), (.75, "SevenFive"), (.6, "Six")):
     gF = np.log(2) + F * np.log(F) + (1 - F) * np.log(1 - F); out["Break" + w] = two(4 * 27 * np.log(F / (1 - F)) / (4 * (4 * F - 1) / 3) / gF)
-for q, w in ((.3, "Three"), (.6, "Six"), (.9, "Nine")):
-    gq = np.log(2) + (1 + q) / 2 * np.log((1 + q) / 2) + (1 - q) / 2 * np.log((1 - q) / 2); hr, ht = 1 / (1 - q * q), np.arctanh(q) / q
-    out["Coef" + w] = f"{2 * np.sqrt(gq * (6 * ht + 3 + hr * q * q)):.1f}"
-    out["Circ" + w] = f"{q * np.sqrt((1 - q) / 2) / (1 + q):.3f}"                                    # Prop. circle, coefficient of sqrt(n)
+for q, w in ((.3, "Three"), (.6, "Six"), (.9, "Nine")):                                                   # Prop. circle, coefficients of sqrt(n)
+    lo, up = q * np.sqrt((1 - q) / 2) / (1 + q), np.sqrt(1 - q * q) * np.arctanh(q)
+    out["Circ" + w], out["CircUp" + w], out["CircRatio" + w] = f"{lo:.3f}", f"{up:.3f}", f"{up / lo:.1f}"
+kl2 = lambda p, q: p * np.log(p / q) + (1 - p) * np.log((1 - p) / (1 - q))
+for F, w in ((.6, "Six"), (.75, "SevenFive"), (.9, "Nine")): out["Loc" + w] = f"{kl2((1 + 2 * F) / 3, 2 / 3) / kl2(F, .5):.2f}"   # best local over best joint rate
 se = lambda x: np.hypot(x["sem"][x["n"].index(10**7)] / x["mean"][x["n"].index(10**7)], x["sem"][-1] / x["mean"][-1]) / np.log(10)
 out["ExpErr"] = f"{np.ceil(1000 * max(se(cell('R1', f'r={s} {ax}', '1')) for s in ('0.3', '0.6', '0.9') for ax in ('Z', 'tilted'))) / 1000:.3f}"
 assert float(out["ExpErr"]) >= max(se(cell("R3", f"F={F} unknown", "1")) for F in ("0.6", "0.75", "0.9"))
